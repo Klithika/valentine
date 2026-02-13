@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Love Protocol: VIKAS 💘</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            background: black;
+            color: #00ffcc;
+            overflow: hidden;
+        }
+
+        #terminal {
+            padding: 40px;
+            font-size: 18px;
+            white-space: pre-line;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #romanticScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a001f, #330033);
+            color: white;
+            text-align: center;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+        }
+
+        #romanticContent {
+            margin-top: 10%;
+            opacity: 0;
+            transition: 2s;
+        }
+
+        h1 {
+            font-size: 45px;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 22px;
+            width: 70%;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        img {
+            width: 280px;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 0 30px rgba(255,0,150,0.8);
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 12px 30px;
+            font-size: 20px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            background: #ff0066;
+            color: white;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        .heart {
+            position: absolute;
+            color: pink;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="terminal"></div>
+
+<div id="romanticScreen" class="hidden">
+    <div id="romanticContent">
+        <h1>VIKAS ❤️</h1>
+        <p>
+            From the moment you entered my life,  
+            every line of my code started making sense.  
+
+            You are my favorite notification,  
+            my safest place,  
+            my forever person.  
+
+            Will you be my Valentine? 💍
+        </p>
+
+        <img src="yourphoto.jpg" alt="Our Photo">
+
+        <br>
+        <button onclick="startHearts()">YES, FOREVER ❤️</button>
+    </div>
+
+    <audio id="bgMusic" src="music.mp3"></audio>
+</div>
+
+<script>
+let terminal = document.getElementById("terminal");
+
+let lines = [
+"Initializing Love Protocol...",
+"Scanning heart database...",
+"Searching for: VIKAS💘",
+"Match Found.",
+"Decrypting feelings...",
+"Access Granted ❤️",
+"Launching Romantic Interface..."
+];
+
+let i = 0;
+
+function typeLine() {
+    if (i < lines.length) {
+        terminal.innerHTML += lines[i] + "\n";
+        i++;
+        setTimeout(typeLine, 1000);
+    } else {
+        setTimeout(showRomanticScreen, 1500);
+    }
+}
+
+function showRomanticScreen() {
+    document.getElementById("terminal").style.display = "none";
+    let screen = document.getElementById("romanticScreen");
+    screen.classList.remove("hidden");
+
+    let content = document.getElementById("romanticContent");
+    setTimeout(() => {
+        content.style.opacity = "1";
+        document.getElementById("bgMusic").play();
+    }, 500);
+}
+
+    function startHearts() {
+
+    let content = document.getElementById("romanticContent");
+
+    content.innerHTML = `
+        <h1 style="font-size:50px;">VIKAS ❤️</h1>
+        <p style="width:70%; margin:auto; font-size:22px; line-height:1.8;">
+            You didn’t just say YES…  
+            You just made my world complete.  
+
+            Every heartbeat of mine now whispers your name.  
+            Every dream I have includes you.  
+
+            I don’t just want today.  
+            I want forever with you.  
+
+            I choose you.  
+            In every lifetime.  
+            In every universe.  
+        </p>
+
+        <img src="memory.jpg" style="width:300px; border-radius:20px; margin-top:25px; box-shadow:0 0 40px rgba(255,0,150,0.9);">
+
+        <h2 style="margin-top:30px; font-size:30px; color:#ff99cc;">
+            Happy Valentine’s Day, My Love 💍
+        </h2>
+    `;
+
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = "25px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 200);
+}
+
+typeLine();
+</script>
+
+</body>
+</html>
